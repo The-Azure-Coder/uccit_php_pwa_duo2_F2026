@@ -7,6 +7,7 @@
     <title>{{ __('Admin Login') }} | {{ config('app.name', 'UCC IT Portal') }}</title>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    @PwaHead
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body>
@@ -32,5 +33,6 @@
         </div>
     </section>
     @include('layouts.partials.email-fab')
+    @RegisterServiceWorkerScript
 </body>
 </html>
