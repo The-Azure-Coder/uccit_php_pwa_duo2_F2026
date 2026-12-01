@@ -9,7 +9,7 @@ return [
     |--------------------------------------------------------------------------
     */
 
-    'install-button' => true,
+    'install-button' => false,
 
     /*
     |--------------------------------------------------------------------------
@@ -19,16 +19,23 @@ return [
     */
 
     'manifest' => [
-        'name' => 'Laravel PWA',
-        'short_name' => 'LPT',
-        'background_color' => '#6777ef',
-        'display' => 'fullscreen',
-        'description' => 'A Progressive Web Application setup for Laravel projects.',
-        'theme_color' => '#6777ef',
+        'name' => 'UCC IT Portal',
+        'short_name' => 'IT Portal',
+        'background_color' => '#f8fbff',
+        'display' => 'standalone',
+        'description' => 'Course catalogue and resources for the UCC Information Technology Department.',
+        'theme_color' => '#082a55',
+        'id' => '/',
+        'scope' => '/',
         'icons' => [
             [
-                'src' => 'logo.png',
+                'src' => '/images/pwa-512.png',
                 'sizes' => '512x512',
+                'type' => 'image/png',
+            ],
+            [
+                'src' => '/images/pwa-192.png',
+                'sizes' => '192x192',
                 'type' => 'image/png',
             ],
         ],
