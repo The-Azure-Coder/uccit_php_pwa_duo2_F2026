@@ -10,7 +10,7 @@ return new class extends Migration
     {
         Schema::create('staff', function (Blueprint $table) {
             // Keep the primary key signed to match the original SQL definition.
-            $table->integer('id')->autoIncrement()->primary();
+            $table->integer('id')->autoIncrement();
             $table->string('name', 64);
             $table->string('position', 64);
             $table->string('phone', 14);

@@ -10,7 +10,7 @@ return new class extends Migration
     {
         Schema::create('messages', function (Blueprint $table) {
             // Keep the primary key signed to match the original SQL definition.
-            $table->integer('id')->autoIncrement()->primary();
+            $table->integer('id')->autoIncrement();
             $table->string('name', 64);
             $table->string('subject', 64);
             $table->string('message', 1000);
