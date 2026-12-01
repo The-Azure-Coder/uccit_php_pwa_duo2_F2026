@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\CourseController;
 use App\Models\Course;
 use App\Models\Message;
 use App\Models\Staff;
@@ -10,11 +11,11 @@ Route::get('/', function () {
     return view('welcome');
 })->name('home');
 
-// These route shells let the shared navigation work while feature tasks add their full pages.
-Route::view('/courses', 'features.placeholder', [
-    'title' => 'Courses',
-    'description' => 'Explore Information Technology courses offered by UCC.',
-])->name('courses.index');
+// Keep the course catalogue in Laravel while the other public feature routes are scaffolded.
+Route::get('/courses', [CourseController::class, 'index'])->name('courses.index');
+Route::get('/courses/{course}', [CourseController::class, 'show'])
+    ->name('courses.show')
+    ->missing(fn () => response()->view('courses.not-found', [], 404));
 
 Route::view('/staff', 'features.placeholder', [
     'title' => 'Staff Directory',
