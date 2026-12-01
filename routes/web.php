@@ -1,7 +1,8 @@
 <?php
 
-use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\Admin\CourseController as AdminCourseController;
 use App\Http\Controllers\CourseController;
+use App\Http\Controllers\ProfileController;
 use App\Models\Course;
 use App\Models\Message;
 use App\Models\Staff;
@@ -45,6 +46,10 @@ Route::get('/dashboard', function () {
         'recentMessages' => Message::query()->latest('created_at')->limit(5)->get(),
     ]);
 })->middleware(['auth', 'verified'])->name('dashboard');
+
+Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
+    Route::resource('courses', AdminCourseController::class)->except('show');
+});
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
