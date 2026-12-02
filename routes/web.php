@@ -21,15 +21,9 @@ Route::get('/courses/{course}', [CourseController::class, 'show'])
 
 Route::get('/staff', [StaffController::class, 'index'])->name('staff.index');
 
-Route::view('/admissions', 'features.placeholder', [
-    'title' => 'Admissions',
-    'description' => 'Find admissions information and application guidance.',
-])->name('admissions');
+Route::view('/admissions', 'admissions')->name('admissions');
 
-Route::view('/social-media', 'features.placeholder', [
-    'title' => 'Social Media',
-    'description' => 'Connect with UCC through its social media channels.',
-])->name('social-media');
+Route::view('/social-media', 'social-media')->name('social-media');
 
 Route::view('/contact', 'features.placeholder', [
     'title' => 'Contact the HOD',
