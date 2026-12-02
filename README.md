@@ -1,5 +1,7 @@
 # Duo 2 - UCC IT Portal (Laravel PWA)
 
+GitHub repository: https://github.com/The-Azure-Coder/uccit_php_pwa_duo2_F2026
+
 ## Team
 
 - Nicolos Smith : 20253891
