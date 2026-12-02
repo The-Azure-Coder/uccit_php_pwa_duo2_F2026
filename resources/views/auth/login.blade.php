@@ -1,16 +1,16 @@
 <x-login-layout>
     <x-auth-session-status class="flash-success" :status="session('status')" />
 
-    <form method="POST" action="{{ route('login') }}">
+    <form novalidate method="POST" action="{{ route('login') }}">
         @csrf
         <div class="input-form-group">
             <label for="email">Email address</label>
-            <input type="email" name="email" id="email" value="{{ old('email') }}" autocomplete="username" required autofocus>
+            <input type="email" name="email" id="email" value="{{ old('email') }}" autocomplete="username" autofocus>
             @error('email')<div class="error-message">{{ $message }}</div>@enderror
         </div>
         <div class="input-form-group">
             <label for="password">Password</label>
-            <input type="password" name="password" id="password" autocomplete="current-password" required>
+            <input type="password" name="password" id="password" autocomplete="current-password">
             @error('password')<div class="error-message">{{ $message }}</div>@enderror
         </div>
         <div class="checkbox-form-group">

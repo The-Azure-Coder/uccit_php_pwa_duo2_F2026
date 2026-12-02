@@ -1,4 +1,5 @@
 <?php
+/* Author: Nicolos Smith | Description: Validate staff photo uploads and clean up deleted files. */
 
 namespace App\Http\Controllers\Admin;
 
@@ -31,6 +32,7 @@ class StaffController extends Controller
             throw new RuntimeException('Unable to save the staff photo.');
         }
 
+        // Remove the uploaded photo if saving the staff record fails.
         try {
             Staff::create($form_data + ['photo' => $photo]);
         } catch (Throwable $exception) {
@@ -48,6 +50,7 @@ class StaffController extends Controller
         $shared = Staff::where('photo', $photo)->whereKeyNot($staff->getKey())->exists();
         $staff->delete();
 
+        // Only delete files whose paths match the expected upload locations.
         if (! $shared && preg_match('~^staff/[A-Za-z0-9_-]+\.(jpg|jpeg|png)$~i', $photo)) {
             if (Storage::disk('public')->exists($photo) && ! Storage::disk('public')->delete($photo)) {
                 return to_route('admin.staff.index')->with('status', 'Staff member deleted, but the photo could not be removed.');

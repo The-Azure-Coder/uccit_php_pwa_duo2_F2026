@@ -1,4 +1,5 @@
 <?php
+/* Author: Nicolos Smith | Description: Validate and save contact messages for admin review. */
 
 namespace App\Http\Controllers;
 
@@ -11,6 +12,7 @@ class ContactController extends Controller
 {
     public function store(ContactRequest $request): RedirectResponse
     {
+        // Save only the fields that passed the contact form validation.
         Message::create($request->validated());
 
         return to_route('contact')->with('status', 'Your message was sent successfully.');
