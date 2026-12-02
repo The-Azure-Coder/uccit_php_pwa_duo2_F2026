@@ -22,7 +22,7 @@
             <h2>Course information</h2>
         </div>
 
-        <form action="{{ $course->exists ? route('admin.courses.update', $course) : route('admin.courses.store') }}"
+        <form novalidate action="{{ $course->exists ? route('admin.courses.update', $course) : route('admin.courses.store') }}"
             method="POST" class="course-form">
             @csrf
             @if ($course->exists)
@@ -33,7 +33,7 @@
                 <div class="input-form-group">
                     <label for="name">Course name *</label>
                     <input type="text" name="name" id="name" value="{{ $form_data['name'] }}"
-                        placeholder="Enter course name" maxlength="64" required
+                        placeholder="Enter course name"
                         @error('name') aria-invalid="true" aria-describedby="name-error" @enderror>
                     @error('name') <p class="field-error" id="name-error">{{ $message }}</p> @enderror
                 </div>
@@ -41,15 +41,15 @@
                 <div class="input-form-group">
                     <label for="code">Course code *</label>
                     <input type="text" name="code" id="code" value="{{ $form_data['code'] }}"
-                        placeholder="e.g. ITT307" pattern="[A-Z]{3}[0-9]{3}" maxlength="6"
-                        title="Enter three uppercase letters followed by three digits" required
+                        placeholder="e.g. ITT307"
+                        title="Enter three uppercase letters followed by three digits"
                         @error('code') aria-invalid="true" aria-describedby="code-error" @enderror>
                     @error('code') <p class="field-error" id="code-error">{{ $message }}</p> @enderror
                 </div>
 
                 <div class="input-form-group">
                     <label for="credits">Credits *</label>
-                    <select name="credits" id="credits" required
+                    <select name="credits" id="credits"
                         @error('credits') aria-invalid="true" aria-describedby="credits-error" @enderror>
                         <option value="">Select credits</option>
                         @for ($credits = 1; $credits <= 4; $credits++)
@@ -62,15 +62,15 @@
                 <div class="input-form-group">
                     <label for="prerequisites">Prerequisites</label>
                     <input type="text" name="prerequisites" id="prerequisites" value="{{ $form_data['prerequisites'] }}"
-                        placeholder="e.g. ITT101" maxlength="6"
+                        placeholder="e.g. ITT101"
                         @error('prerequisites') aria-invalid="true" aria-describedby="prerequisites-error" @enderror>
                     @error('prerequisites') <p class="field-error" id="prerequisites-error">{{ $message }}</p> @enderror
                 </div>
 
                 <div class="input-form-group full-width">
                     <label for="description">Description *</label>
-                    <textarea name="description" id="description" rows="5" maxlength="255"
-                        placeholder="Enter course description..." required
+                    <textarea name="description" id="description" rows="5"
+                        placeholder="Enter course description..."
                         @error('description') aria-invalid="true" aria-describedby="description-error" @enderror>{{ $form_data['description'] }}</textarea>
                     @error('description') <p class="field-error" id="description-error">{{ $message }}</p> @enderror
                 </div>

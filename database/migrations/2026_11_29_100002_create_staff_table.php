@@ -1,4 +1,5 @@
 <?php
+/* Author: Tyrese Morgan | Description: Create the staff table and contact details. */
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
@@ -9,7 +10,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('staff', function (Blueprint $table) {
-            // Keep the primary key signed to match the original SQL definition.
+            // Use a signed integer for the staff ID.
             $table->integer('id')->autoIncrement();
             $table->string('name', 64);
             $table->string('position', 64);

@@ -1,4 +1,5 @@
 <?php
+/* Author: Tyrese Morgan | Description: Protect admin routes behind authentication. */
 
 use App\Http\Controllers\Admin\CourseController as AdminCourseController;
 use App\Http\Controllers\Admin\StaffController as AdminStaffController;
@@ -15,7 +16,7 @@ Route::get('/', function () {
     return view('welcome');
 })->name('home');
 
-// Keep the course catalogue in Laravel while the other public feature routes are scaffolded.
+// Show a custom 404 page when a requested course does not exist.
 Route::get('/courses', [CourseController::class, 'index'])->name('courses.index');
 Route::get('/courses/{course}', [CourseController::class, 'show'])
     ->name('courses.show')
@@ -39,6 +40,7 @@ Route::get('/dashboard', function () {
     ]);
 })->middleware(['auth', 'verified'])->name('dashboard');
 
+// Require a signed-in user for course, staff, and message administration.
 Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::resource('courses', AdminCourseController::class)->except('show');
     Route::resource('staff', AdminStaffController::class)->only(['index', 'create', 'store', 'destroy']);

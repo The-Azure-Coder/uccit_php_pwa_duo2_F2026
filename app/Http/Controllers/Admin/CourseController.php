@@ -1,4 +1,5 @@
 <?php
+/* Author: Tyrese Morgan | Description: Handle course search and administrator updates. */
 
 namespace App\Http\Controllers\Admin;
 
@@ -17,6 +18,7 @@ class CourseController extends Controller
     {
         $search = $request->query('search', '');
         $search = is_string($search) ? trim($search) : '';
+        // Apply the search only when a course code or name was entered.
         $courses = Course::query()
             ->when($search !== '', fn ($query) => $query->where(function ($matchingCourse) use ($search) {
                 $matchingCourse->where('code', 'like', "%{$search}%")
@@ -57,6 +59,7 @@ class CourseController extends Controller
 
     private function save(CourseRequest $request, Course $course): RedirectResponse
     {
+        // The same save method handles both new and existing courses.
         $status = $course->exists ? 'Course updated.' : 'Course added.';
 
         try {

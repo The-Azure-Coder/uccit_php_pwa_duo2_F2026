@@ -2,7 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Phase 1 portal visual system */
 /* Shared colors and base styles */
 
 :root {
@@ -31,7 +30,11 @@ body {
   background-color: var(--ucc-bg);
 }
 
-/* Tailwind's reset removes the browser heading weight used by the original portal. */
+.field-error,
+.error-message {
+  color: #b42318;
+}
+
 h1, h2, h3, h4, h5, h6 {
   font-weight: 700;
 }
