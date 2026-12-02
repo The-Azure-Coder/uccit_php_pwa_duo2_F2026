@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\CourseController as AdminCourseController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\StaffController;
 use App\Models\Course;
 use App\Models\Message;
 use App\Models\Staff;
@@ -18,10 +19,7 @@ Route::get('/courses/{course}', [CourseController::class, 'show'])
     ->name('courses.show')
     ->missing(fn () => response()->view('courses.not-found', [], 404));
 
-Route::view('/staff', 'features.placeholder', [
-    'title' => 'Staff Directory',
-    'description' => 'Meet the Information Technology faculty and staff.',
-])->name('staff.index');
+Route::get('/staff', [StaffController::class, 'index'])->name('staff.index');
 
 Route::view('/admissions', 'features.placeholder', [
     'title' => 'Admissions',
