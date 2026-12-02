@@ -23,8 +23,8 @@
                     @forelse ($staff as $member)
                         @php
                             $photo = basename(str_replace('\\', '/', $member->photo ?? ''));
-                            $photoPath = 'uploads/'.$photo;
-                            $hasPhoto = $photo !== '' && is_file(public_path($photoPath));
+                            $storedPhoto = preg_match('~^staff/[A-Za-z0-9_-]+\.(jpg|jpeg|png)$~i', $member->photo ?? '') && \Illuminate\Support\Facades\Storage::disk('public')->exists($member->photo);
+                            $photoUrl = $storedPhoto ? asset('storage/'.$member->photo) : ($photo !== '' && is_file(public_path('uploads/'.$photo)) ? asset('uploads/'.rawurlencode($photo)) : null);
                             $nameParts = collect(preg_split('/\s+/u', trim($member->name)) ?: [])
                                 ->filter(fn ($part) => !in_array(mb_strtolower(rtrim($part, '.')), ['dr', 'prof', 'mr', 'mrs', 'ms', 'miss'], true))
                                 ->values();
@@ -32,8 +32,8 @@
                         @endphp
                         <article class="staffCard">
                             <div class="top">
-                                @if ($hasPhoto)
-                                    <img class="staff-photo" src="{{ asset('uploads/'.rawurlencode($photo)) }}" alt="Photo of {{ $member->name }}">
+                                @if ($photoUrl)
+                                    <img class="staff-photo" src="{{ $photoUrl }}" alt="Photo of {{ $member->name }}">
                                 @else
                                     <div class="staff-avatar" aria-hidden="true">{{ $initials }}</div>
                                 @endif
