@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\CourseController as AdminCourseController;
 use App\Http\Controllers\CourseController;
+use App\Http\Controllers\ContactController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\StaffController;
 use App\Models\Course;
@@ -25,10 +26,8 @@ Route::view('/admissions', 'admissions')->name('admissions');
 
 Route::view('/social-media', 'social-media')->name('social-media');
 
-Route::view('/contact', 'features.placeholder', [
-    'title' => 'Contact the HOD',
-    'description' => 'Contact the Head of Department with a question or enquiry.',
-])->name('contact');
+Route::view('/contact', 'contact')->name('contact');
+Route::post('/contact', [ContactController::class, 'store'])->name('contact.store');
 
 Route::get('/dashboard', function () {
     return view('dashboard', [
@@ -41,6 +40,7 @@ Route::get('/dashboard', function () {
 
 Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::resource('courses', AdminCourseController::class)->except('show');
+    Route::get('/messages', [ContactController::class, 'index'])->name('messages.index');
 });
 
 Route::middleware('auth')->group(function () {
